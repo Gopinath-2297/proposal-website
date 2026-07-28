@@ -14,21 +14,28 @@ const typing = document.getElementById("typing");
 const music = document.getElementById("bgMusic");
 
 // ==========================
-// TYPING TEXT
+// TYPING MESSAGE
 // ==========================
 
-const message =
-`From the moment I met you,
+const message = `
+
+From the moment I met you,
+
 my life became more beautiful.
 
 Every smile...
 Every memory...
-Every second with you
-means everything to me.
+Every fight...
+Every laugh...
+Every second with you...
+
+means everything to me ❤️
 
 I don't want forever with anyone else.
 
-Will you marry me? ❤️`;
+Will You Marry Me, Gomathy? 💍❤️
+
+`;
 
 let index = 0;
 
@@ -40,7 +47,7 @@ function typeWriter() {
 
         index++;
 
-        setTimeout(typeWriter, 45);
+        setTimeout(typeWriter, 40);
 
     }
 
@@ -50,25 +57,25 @@ function typeWriter() {
 // START
 // ==========================
 
-startBtn.onclick = () => {
+startBtn.addEventListener("click", () => {
 
     startScreen.classList.add("hidden");
 
     proposal.classList.remove("hidden");
 
-    music.play().catch(() => {
-        console.log("Music playback requires user interaction.");
-    });
+    music.volume = 0.6;
+
+    music.play().catch(() => {});
 
     typeWriter();
 
-}
+});
 
 // ==========================
 // YES BUTTON
 // ==========================
 
-yesBtn.onclick = () => {
+yesBtn.addEventListener("click", () => {
 
     proposal.classList.add("hidden");
 
@@ -76,34 +83,68 @@ yesBtn.onclick = () => {
 
     createHearts();
 
-}
+});
 
 // ==========================
 // NO BUTTON
 // ==========================
 
+const noTexts = [
+
+"NO 😅",
+"Think Again 🥺",
+"Really? ❤️",
+"Please...🥹",
+"One More Chance 💕",
+"Don't Do This 😭",
+"Come On 😄",
+"Please ❤️"
+
+];
+
 let moveCount = 0;
 
-function moveButton() {
+function moveButton(e) {
 
-    if (moveCount >= 8) {
+    e.preventDefault();
+
+    // Move up to 20 times
+    if (moveCount >= 20) {
         return;
     }
 
-    const x = Math.random() * (window.innerWidth - 160);
+    const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+    const maxY = window.innerHeight - noBtn.offsetHeight - 20;
 
-    const y = Math.random() * (window.innerHeight - 80);
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
 
     noBtn.style.position = "fixed";
-    noBtn.style.left = x + "px";
-    noBtn.style.top = y + "px";
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+
+    noBtn.innerHTML =
+        noTexts[Math.floor(Math.random() * noTexts.length)];
+
+    noBtn.style.transform =
+        `rotate(${Math.random()*40-20}deg)`;
 
     moveCount++;
 
 }
 
-noBtn.addEventListener("mouseover", moveButton);
+// Desktop
+noBtn.addEventListener("mouseenter", moveButton);
+
+// Mobile
 noBtn.addEventListener("touchstart", moveButton);
+
+// If NO is eventually clicked
+noBtn.addEventListener("click", () => {
+
+    alert("😊 Thank you for being honest. I appreciate you taking the time to look at this.");
+
+});
 
 // ==========================
 // HEART RAIN
@@ -119,13 +160,20 @@ function createHearts() {
 
         heart.style.position = "fixed";
 
-        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.left =
+            Math.random() * window.innerWidth + "px";
 
-        heart.style.top = "-20px";
+        heart.style.top = "-30px";
 
-        heart.style.fontSize = (20 + Math.random() * 40) + "px";
+        heart.style.fontSize =
+            (20 + Math.random() * 40) + "px";
 
-        heart.style.animation = "fall 5s linear forwards";
+        heart.style.zIndex = "999";
+
+        heart.style.pointerEvents = "none";
+
+        heart.style.animation =
+            "fall 5s linear forwards";
 
         document.body.appendChild(heart);
 
@@ -135,12 +183,12 @@ function createHearts() {
 
         }, 5000);
 
-    }, 150);
+    }, 120);
 
 }
 
 // ==========================
-// HEART FALL STYLE
+// HEART ANIMATION
 // ==========================
 
 const style = document.createElement("style");
@@ -151,7 +199,7 @@ style.innerHTML = `
 
 0%{
 
-transform:translateY(0);
+transform:translateY(0) rotate(0deg);
 
 opacity:1;
 
@@ -159,7 +207,7 @@ opacity:1;
 
 100%{
 
-transform:translateY(120vh);
+transform:translateY(120vh) rotate(360deg);
 
 opacity:0;
 
